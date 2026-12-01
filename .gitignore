@@ -14,3 +14,8 @@ __pycache__/
 tools/
 
 docs/
+
+hcmut-report-template/
+
+report/*
+!report/main.pdf

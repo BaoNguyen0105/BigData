@@ -62,11 +62,48 @@ st.markdown(
         font-size: 14px;
         color: #1a202c;
     }
-    /* Tab bar styling */
+    /* Đưa thanh 3 tab trực tiếp lên thanh Header trên cùng */
+    header[data-testid="stHeader"] {
+        background-color: rgba(14, 17, 23, 0.95) !important;
+        backdrop-filter: blur(8px) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        height: 3.75rem !important;
+        overflow: visible !important;
+        z-index: 999990 !important;
+    }
+    div[data-baseweb="tab-list"] {
+        position: fixed !important;
+        top: 0.35rem !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        height: 3.0rem !important;
+        line-height: normal !important;
+        z-index: 999995 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: transparent !important;
+        border-bottom: none !important;
+        margin: 0 !important;
+        gap: 12px !important;
+        white-space: nowrap !important;
+    }
     button[data-baseweb="tab"] {
-        font-size: 16px !important;
+        font-size: 15px !important;
         font-weight: 600 !important;
-        padding: 10px 20px !important;
+        padding: 6px 16px !important;
+        background: transparent !important;
+        color: #e2e8f0 !important;
+        height: 2.8rem !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+    div[data-baseweb="tab-highlight"] {
+        bottom: 2px !important;
+    }
+    .block-container {
+        padding-top: 4.75rem !important;
+        padding-bottom: 2rem !important;
     }
     </style>
     """,
@@ -156,12 +193,9 @@ with st.sidebar:
 
 
 # ------------------------------------------------------------------------------
-# 4. TIÊU ĐỀ CHÍNH & CÁC TAB CHUYÊN ĐỀ BI
+# 4. THANH MỤC ĐIỀU HƯỚNG TRÊN CÙNG (TOP NAVIGATION BAR)
 # ------------------------------------------------------------------------------
-st.title("📊 Bảng Điều Khiển Quản Trị Doanh Nghiệp E-Commerce")
-st.caption("Hệ thống thông minh hỗ trợ ra quyết định kinh doanh (Decision Support System) trên tập dữ liệu thương mại điện tử Olist.")
-
-# 3 Tab điều hướng hiện đại đặt ngang trên đầu trang
+# 3 Đầu mục được đặt ở vị trí cao nhất trên trang
 tab_sales, tab_logistics, tab_retention = st.tabs([
     "📈 1. Doanh Số & Tăng Trưởng (Sales)",
     "🚚 2. Vận Hành & Chuỗi Cung Ứng (Logistics)",
@@ -173,7 +207,8 @@ tab_sales, tab_logistics, tab_retention = st.tabs([
 # TAB 1: DOANH SỐ & TĂNG TRƯỞNG (SALES EXECUTIVE)
 # ==============================================================================
 with tab_sales:
-    st.subheader("Phân Tích Doanh Thu & Cơ Cấu Ngành Hàng")
+    st.header("📈 Phân Tích Doanh Thu & Cơ Cấu Ngành Hàng")
+    st.caption("Bảng điều hành tổng quan doanh số (GMV), AOV và cơ cấu ngành hàng qua các giai đoạn.")
 
     # Thanh bộ lọc cục bộ cho Tab 1
     with st.container(border=True):
@@ -284,7 +319,8 @@ with tab_sales:
 # TAB 2: VẬN HÀNH & CHUỖI CUNG ỨNG (LOGISTICS & CSAT)
 # ==============================================================================
 with tab_logistics:
-    st.subheader("Hiệu Suất Giao Hàng & Điểm Hài Lòng Khách Hàng (CSAT)")
+    st.header("🚚 Hiệu Suất Giao Hàng & Điểm Hài Lòng Khách Hàng (CSAT)")
+    st.caption("Đo lường thời gian giao hàng, tỷ lệ đúng hạn và phân tích tương quan với mức độ hài lòng theo 27 bang.")
 
     # Thanh bộ lọc cục bộ cho Tab 2
     with st.container(border=True):
@@ -401,7 +437,8 @@ with tab_logistics:
 # TAB 3: KHÁCH HÀNG & TỶ LỆ GIỮ CHÂN (CUSTOMER RETENTION)
 # ==============================================================================
 with tab_retention:
-    st.subheader("Hành Vi Khách Hàng & Phân Tích Tần Suất Mua Lại")
+    st.header("👥 Hành Vi Khách Hàng & Phân Tích Tần Suất Mua Lại")
+    st.caption("Phân khúc khách hàng mới và khách hàng quay lại, đo lường tỷ lệ giữ chân và giá trị chi tiêu.")
 
     # Thanh bộ lọc cục bộ cho Tab 3
     with st.container(border=True):
